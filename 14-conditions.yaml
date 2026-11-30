@@ -1,4 +1,4 @@
-- name: even or odd
+- name : even or odd
   hosts: local
   connections: local
   vars:
