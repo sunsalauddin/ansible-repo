@@ -1,6 +1,6 @@
-- name : even or odd
+- name: even or odd
   hosts: local
-  connections: local
+  connection: local
   vars:
     given_number: 10
   tasks:
