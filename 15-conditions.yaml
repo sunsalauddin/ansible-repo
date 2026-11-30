@@ -3,11 +3,11 @@
   become: yes
   connection: local
   tasks:
-  - name: Install nginx in Redhate
+  - name: Install nginx in Redhat
     dnf:
       state: present
       name: nginx
-    when: ansible_facts.os_family == "Redhate"
+    when: ansible_facts.os_family =="Redhat"
   
   - name: Install nginx in debian
     apt:
