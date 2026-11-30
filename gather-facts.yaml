@@ -5,3 +5,10 @@
   - name: print the facts
     debug:
       msg: "{{ansible_facts}}"
+
+- name: print some info
+    debug:
+      msg: |
+        distribution: {{ ansible_facts['distribution'] }}
+        private_ip: {{ ansible_facts.default_ipv4.address }}
+        private_ip: {{ ansible_facts['default_ipv4']['address'] }}
