@@ -1,0 +1,31 @@
+- name : course information
+  hosts: local
+  connection: local
+  vars:
+    course: "AIOps with Devops on AWS" string
+    duration_in_hrs: 150
+    is_live_sessions: true
+    topics:
+    - Linux
+    - Shell
+    - Ansible
+    - Terraform
+    more_details:
+      trainer: sivakumar
+      moths: 4
+
+    exact_duration_in_months: 4.5
+  tasks:
+  - name: print info and type
+    debug:
+      msg: |
+      name: "{{ course }} : {{ course | type_debug }}"
+      duration: "{{duration_in_hrs}} : {{duration_in_hrs | type_debug}}"
+      is live: "{{is_live_sessions}} : {{is_live_sessions | type_debug}}"
+      topics are: "{{topics}} : {{topics | type_debug}}"
+      more_details: "{{more_details}} : {{more_details | type_debug}}"
+      duration: "{{exact_duration_in_months}} : {{exact_duration_in_months | type_debug}}"
+
+
+
+ 
