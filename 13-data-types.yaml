@@ -2,7 +2,7 @@
   hosts: local
   connection: local
   vars:
-    course: "AIOps with Devops on AWS" string
+    course: "AIOps with Devops on AWS" #string
     duration_in_hrs: 150
     is_live_sessions: true
     topics:
