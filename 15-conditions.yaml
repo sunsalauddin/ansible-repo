@@ -1,0 +1,16 @@
+- name: print OS is RedHat or not
+  hosts: local
+  become: yes
+  connection: local
+  tasks:
+  - name: installing nginx in Redhate
+    dnf:
+      state: present
+      name: nginx
+    When: ansible_facts.os_family == "Redhate"
+  - name:
+    apt:
+      state: present
+      name: nginx
+
+    when: ansible_facts.os_family == "Debian"
