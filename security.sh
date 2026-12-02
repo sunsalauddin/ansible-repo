@@ -2,7 +2,7 @@
 #!/bin/bash
 
 # Security Group names
-SECURITY_GROUPS=("roboshop-redis" "roboshop-mysql" "roboshop-rabbitmq" "roboshop-catalogue" "roboshop-user" "roboshop-cart" "roboshop-shipping" "roboshop-payment")
+SECURITY_GROUPS=("roboshop-mongodb" "roboshop-redis" "roboshop-mysql" "roboshop-rabbitmq" "roboshop-catalogue" "roboshop-user" "roboshop-cart" "roboshop-shipping" "roboshop-payment")
 
 # Loop through Security Groups
 for sg_name in "${SECURITY_GROUPS[@]}"
