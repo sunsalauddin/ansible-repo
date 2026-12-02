@@ -1,0 +1,13 @@
+- name: installing packages
+  hosts: local
+  connection: local
+  tasks:
+  - name: install package
+    package:
+      name:
+      state: prasent
+
+    loop:
+    - htop
+    - nano
+    - https
