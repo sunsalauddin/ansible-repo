@@ -5,23 +5,23 @@
 SECURITY_GROUPS=("roboshop-mongodb" "roboshop-redis" "roboshop-mysql" "roboshop-rabbitmq" "roboshop-catalogue" "roboshop-user" "roboshop-cart" "roboshop-shipping" "roboshop-payment")
 
 # Get Common Security Group ID
-COMMON_SG_ID=$(aws ec2 describe-security-groups \
-    --filters "Name=group-name,Values=roboshop-common" \
+COMMAN_SG_ID=$(aws ec2 describe-security-groups \
+    --filters "Name=group-name,Values=roboshop-comman" \
     --query 'SecurityGroups[0].GroupId' \
     --output text)
 
-if [ "$COMMON_SG_ID" == "None" ] || [ -z "$COMMON_SG_ID" ]; then
-    echo "Common Security Group not found"
+if [ "$COMMAN_SG_ID" == "None" ] || [ -z "$COMMAN_SG_ID" ]; then
+    echo "Comman Security Group not found"
     exit 1
 fi
 
-# Get VPC ID of Common Security Group
+# Get VPC ID of Comman Security Group
 VPC_ID=$(aws ec2 describe-security-groups \
-    --group-ids "$COMMON_SG_ID" \
+    --group-ids "$COMMAN_SG_ID" \
     --query 'SecurityGroups[0].VpcId' \
     --output text)
 
-echo "Common SG ID: $COMMON_SG_ID"
+echo "Comman SG ID: $COMMAN_SG_ID"
 echo "VPC ID: $VPC_ID"
 
 # Loop through Security Groups
@@ -63,7 +63,7 @@ do
         --group-id "$SG_ID" \
         --protocol tcp \
         --port 22 \
-        --source-group "$COMMON_SG_ID"
+        --source-group "$COMMAN_SG_ID"
 
     if [ $? -eq 0 ]; then
         echo "SSH rule added successfully to $sg_name"
