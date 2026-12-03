@@ -58,7 +58,7 @@ do
         echo "$sg_name already exists: $SG_ID"
     fi
 
-    # Allow SSH from Common Security Group
+    # Allow SSH from Comman Security Group
     aws ec2 authorize-security-group-ingress \
         --group-id "$SG_ID" \
         --protocol tcp \
