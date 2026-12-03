@@ -2,7 +2,7 @@
 #!/bin/bash
 
 # Security Group names
-SECURITY_GROUPS=("roboshop-mongodb" "roboshop-redis" "roboshop-mysql" "roboshop-rabbitmq" "roboshop-catalogue" "roboshop-user" "roboshop-cart" "roboshop-shipping" "roboshop-payment")
+SECURITY_GROUPS=("roboshop-mongodb" "roboshop-redis" "roboshop-mysql" "roboshop-rabbitmq" "roboshop-catalogue" "roboshop-user" "roboshop-cart" "roboshop-shipping" "roboshop-payment" "roboshop-frontend" "roboshop-dispatch")
 
 # Get Common Security Group ID
 COMMAN_SG_ID=$(aws ec2 describe-security-groups \
